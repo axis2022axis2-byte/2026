@@ -79,24 +79,51 @@ h1{margin:0;font-size:clamp(32px,9vw,46px);line-height:1.05;font-weight:900;colo
 .xpskills svg{width:17px;height:17px;fill:#fff}
 .xpskills em{position:absolute;right:-4px;bottom:-4px;font:900 10px/1 "M PLUS Rounded 1c",sans-serif;font-style:normal;background:#fff;color:#3a2230;border-radius:999px;padding:2px 4px}
 /* スキル3択 */
-#pick{inset:0;background:rgba(42,20,44,.72);gap:14px;padding:12px}
-.lvup{font-size:clamp(30px,8vw,40px);font-weight:900;color:#ffd23f;line-height:1.05;text-shadow:0 3px 0 #b8860b,0 6px 0 rgba(0,0,0,.25)}
-.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;max-width:460px}
-.card{pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px 12px;border:0;border-radius:18px;background:#fff;color:#3a2230;font-family:inherit;cursor:pointer;box-shadow:0 6px 0 var(--c);transition:transform .12s,box-shadow .12s;animation:deal .4s backwards cubic-bezier(.3,1.5,.6,1)}
-.card:nth-child(2){animation-delay:.08s}.card:nth-child(3){animation-delay:.16s}
-@keyframes deal{from{transform:translateY(40px) scale(.6);opacity:0}}
-.card:hover{transform:translateY(-4px) rotate(-1deg);box-shadow:0 10px 0 var(--c)}
-.card:active{transform:translateY(4px);box-shadow:0 2px 0 var(--c)}
+#pick{inset:0;gap:16px;padding:12px;overflow:hidden;background:radial-gradient(circle at 50% 42%,rgba(255,200,222,.96),rgba(186,104,160,.94) 55%,rgba(92,44,96,.95))}
+/* うしろでゆっくり回る光 */
+#pick::before{content:"";position:absolute;left:50%;top:42%;width:900px;height:900px;margin:-450px 0 0 -450px;background:repeating-conic-gradient(rgba(255,255,255,.16) 0 9deg,transparent 9deg 18deg);animation:spin 24s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+#pick>*{position:relative}
+/* リボンの見出し */
+.lvup{display:inline-flex;align-items:center;gap:8px;padding:8px 28px 10px;background:#ff5d8f;color:#fff;border-radius:16px;font-size:clamp(24px,6.5vw,32px);font-weight:900;line-height:1;letter-spacing:.03em;text-shadow:0 2px 0 #c22d5f;box-shadow:0 5px 0 #c22d5f;animation:hop .9s ease-in-out infinite}
+.lvup::before,.lvup::after{content:"";position:absolute;top:12px;width:22px;height:100%;background:#e84a7d;z-index:-1}
+.lvup::before{left:-16px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,30% 50%)}
+.lvup::after{right:-16px;clip-path:polygon(0 0,100% 0,70% 50%,100% 100%,0 100%)}
+.lvup svg{width:22px;height:22px;fill:#ffe27a}
+@keyframes hop{50%{transform:translateY(-4px)}}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;max-width:470px;align-items:start}
+/* カード本体：白いふちの「シール」風、下半分はスキルの色のパステル＋水玉 */
+.card{--t:color-mix(in srgb,var(--c) 20%,#fff);--dk:color-mix(in srgb,var(--c) 62%,#3a2230);position:relative;pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 6px 12px;border:4px solid #fff;border-radius:24px;color:#3a2230;font-family:inherit;cursor:pointer;overflow:hidden;
+  background:radial-gradient(circle,rgba(255,255,255,.75) 2px,transparent 2.5px) 0 0/14px 14px,linear-gradient(#fff 0 52%,var(--t) 52%);
+  box-shadow:0 6px 0 var(--dk),0 12px 22px rgba(58,20,50,.3);transition:transform .18s cubic-bezier(.3,1.6,.6,1),box-shadow .18s;animation:deal .55s backwards cubic-bezier(.3,1.5,.6,1)}
+.card:nth-child(1){transform:rotate(-5deg) translateY(10px);animation-delay:0s}
+.card:nth-child(2){transform:translateY(-4px);animation-delay:.09s}
+.card:nth-child(3){transform:rotate(5deg) translateY(10px);animation-delay:.18s}
+@keyframes deal{from{transform:translateY(120px) rotate(-20deg) scale(.4);opacity:0}}
+.card:hover,.card:focus-visible{transform:translateY(-12px) scale(1.06) rotate(0);box-shadow:0 10px 0 var(--dk),0 18px 26px rgba(58,20,50,.35);z-index:2}
+.card:hover .mon,.card:focus-visible .mon{animation:wiggle .5s ease-in-out infinite}
+.card:active{transform:translateY(2px) scale(.97);box-shadow:0 2px 0 var(--dk)}
 .card:focus-visible{outline:4px solid #ffd23f;outline-offset:3px}
-.card .ic{width:58px;height:58px;border-radius:50%;background:var(--c);display:grid;place-items:center}
-.card .ic svg{width:34px;height:34px;fill:#fff}
-.card b{font-size:15px;line-height:1.2}
-.card small{font-size:13px;line-height:1.3;font-weight:800;color:var(--c);min-height:2.6em;display:flex;align-items:center;text-align:center}
-.pips{display:flex;gap:3px}
-.pips i{width:8px;height:8px;border-radius:50%;background:#eadde3}
+/* キラッと光る帯 */
+.card::after{content:"";position:absolute;top:-20%;left:-80%;width:40%;height:140%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);transition:left .5s;pointer-events:none}
+.card:hover::after,.card:focus-visible::after{left:130%}
+.card .mon{width:76px;height:76px;flex:none;margin-top:2px}
+.card .mon svg{width:100%;height:100%;overflow:visible}
+@keyframes wiggle{25%{transform:rotate(-7deg) translateY(-2px)}75%{transform:rotate(7deg) translateY(-2px)}}
+.card b{font-size:15px;line-height:1.2;font-weight:900;color:var(--dk)}
+.card small{font-size:13px;line-height:1.3;font-weight:800;color:var(--dk);background:#fff;border-radius:12px;padding:4px 8px;min-height:2.7em;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 2px 0 color-mix(in srgb,var(--c) 30%,#fff)}
+.new{position:absolute;top:8px;right:-24px;transform:rotate(35deg);background:#ffd23f;color:#3a2230;font-size:11px;font-weight:900;padding:2px 24px;letter-spacing:.05em;box-shadow:0 2px 0 #e0a800;z-index:1}
+/* 取った回数：星 */
+.pips{display:flex;gap:2px}
+.pips i{width:13px;height:13px;background:#fff;clip-path:polygon(50% 0,63% 35%,100% 38%,71% 60%,81% 100%,50% 77%,19% 100%,29% 60%,0 38%,37% 35%)}
 .pips i.on{background:var(--c)}
-.pips i.nx{background:#ffd23f;box-shadow:0 0 0 2px #fff,0 0 0 3px #ffd23f}
-@media (prefers-reduced-motion:reduce){.hand,#summon.shake,.pill.bump,#hearts.hurt,.lv.bump,.card{animation:none}}
+.pips i.nx{background:#ffd23f;animation:twinkle .7s ease-in-out infinite}
+@keyframes twinkle{50%{transform:scale(1.35)}}
+.card.chosen{animation:chosen .35s forwards}
+.card.gone{transition:opacity .2s,transform .2s;opacity:0;transform:translateY(30px) scale(.8)}
+@keyframes chosen{40%{transform:translateY(-18px) scale(1.15)}100%{transform:translateY(-30px) scale(.2);opacity:0}}
+@media (max-width:420px){.card .mon{width:62px;height:62px}.card b{font-size:14px}.cards{gap:8px}}
+@media (prefers-reduced-motion:reduce){.hand,#summon.shake,.pill.bump,#hearts.hurt,.lv.bump,.card,.lvup,#pick::before,.pips i.nx,.card:hover .mon{animation:none}}
 </style>
 </head>
 <body>
@@ -136,7 +163,7 @@ h1{margin:0;font-size:clamp(32px,9vw,46px);line-height:1.05;font-weight:900;colo
       </div>
       <!-- レベルアップ時のスキル3択 -->
       <div class="ovs" id="pick" hidden>
-        <div class="lvup">LEVEL UP!</div>
+        <div class="lvup"><svg viewBox="0 0 24 24"><path d="M12 1.5l3.1 6.4 7 .9-5.1 4.9 1.3 7L12 17.3l-6.3 3.4 1.3-7L1.9 8.8l7-.9z"/></svg>LEVEL UP!<svg viewBox="0 0 24 24"><path d="M12 1.5l3.1 6.4 7 .9-5.1 4.9 1.3 7L12 17.3l-6.3 3.4 1.3-7L1.9 8.8l7-.9z"/></svg></div>
         <div class="cards" id="cards"></div>
       </div>
     </div>
@@ -721,9 +748,9 @@ function openPick() {
   $('cards').innerHTML = offer.map((s, i) => {
     const r = s.id === 'bonus' ? 0 : rk(s.id), pips = s.id === 'bonus' ? '' :
       '<span class="pips">' + Array.from({length: s.max}, (_, k) => `<i class="${k < r ? 'on' : k === r ? 'nx' : ''}"></i>`).join('') + '</span>';
-    return `<button class="card" data-i="${i}" style="--c:${s.c}"><span class="ic"><svg viewBox="0 0 24 24">${ICON[s.id]}</svg></span><b>${s.name}</b><small>${s.d(r + 1)}</small>${pips}</button>`;
+    return `<button class="card" data-i="${i}" style="--c:${s.c}">${r === 0 && s.id !== 'bonus' ? '<span class="new">NEW</span>' : ''}<span class="mon">${mon(i)}</span><b>${s.name}</b><small>${s.d(r + 1)}</small>${pips}</button>`;
   }).join('');
-  choosing = true; drag = null;
+  choosing = true; drag = null; picking = false;
   $('pick').hidden = false;
   sfx.levelUp();
   setTimeout(() => { const b = $('cards').querySelector('.card'); if (b) b.focus({preventScroll: true}); }, 50);
@@ -738,8 +765,38 @@ function choose(i) {
   lastKey = ''; hud(); fit(); save();
   if (pending > 0) pickDelay = .25;
 }
-$('cards').addEventListener('click', e => { const b = e.target.closest('.card'); if (b) { audio(); choose(+b.dataset.i); } });
-addEventListener('keydown', e => { if (choosing && /^[123]$/.test(e.key)) choose(+e.key - 1); });
+// カードのキャラ：スキルの色のぷにっとした子が、スキルのバッジを持っている
+function mon(i) {
+  const s = offer[i], face = ['M27 43q2.5 2.5 5 0q2.5 2.5 5 0', 'M28 42q4 4 8 0', 'M27 43q2.5 2.5 5 0q2.5 2.5 5 0'][i % 3];
+  return `<svg viewBox="0 0 64 64">
+    <ellipse cx="30" cy="59" rx="20" ry="4" fill="rgba(58,34,48,.16)"/>
+    <ellipse cx="14" cy="47" rx="6" ry="4.5" style="fill:color-mix(in srgb,var(--c) 55%,#fff)"/>
+    <ellipse cx="30" cy="38" rx="24" ry="21" style="fill:color-mix(in srgb,var(--c) 78%,#3a2230)"/>
+    <ellipse cx="28.5" cy="36" rx="23" ry="20" style="fill:color-mix(in srgb,var(--c) 58%,#fff)"/>
+    <ellipse cx="17" cy="25" rx="6" ry="3.5" fill="rgba(255,255,255,.7)" transform="rotate(-30 17 25)"/>
+    <ellipse cx="21" cy="38" rx="2.8" ry="3.8" fill="#3a2230"/><ellipse cx="37" cy="38" rx="2.8" ry="3.8" fill="#3a2230"/>
+    <circle cx="20" cy="36.4" r="1.2" fill="#fff"/><circle cx="36" cy="36.4" r="1.2" fill="#fff"/>
+    <ellipse cx="14" cy="44" rx="4" ry="2.3" fill="rgba(255,100,140,.5)"/><ellipse cx="44" cy="44" rx="4" ry="2.3" fill="rgba(255,100,140,.5)"/>
+    <path d="${face}" fill="none" stroke="#3a2230" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="rotate(12 49 19)">
+      <circle cx="49" cy="19" r="14" style="fill:var(--c)" stroke="#fff" stroke-width="3.5"/>
+      <svg x="39" y="9" width="20" height="20" viewBox="0 0 24 24" fill="#fff">${ICON[s.id]}</svg>
+    </g>
+    <ellipse cx="44" cy="45" rx="6" ry="4.5" style="fill:color-mix(in srgb,var(--c) 55%,#fff)" stroke="rgba(58,34,48,.12)"/>
+  </svg>`;
+}
+let picking = false;
+function pickCard(i) {
+  if (!choosing || picking) return;
+  picking = true;
+  const cs = [...$('cards').children];
+  cs.forEach((c, k) => c.classList.add(k === i ? 'chosen' : 'gone'));
+  sfx.ui();
+  setTimeout(() => choose(i), calm ? 0 : 330);
+}
+$('cards').addEventListener('click', e => { const b = e.target.closest('.card'); if (b) { audio(); pickCard(+b.dataset.i); } });
+$('cards').addEventListener('pointerenter', e => { if (e.target.classList && e.target.classList.contains('card') && once('hov', .08)) tone(1046 + (+e.target.dataset.i) * 130, .05, {vol: .05}); }, true);
+addEventListener('keydown', e => { if (choosing && /^[123]$/.test(e.key)) pickCard(+e.key - 1); });
 
 function update(dt) {
   T += dt; phaseT += dt;
