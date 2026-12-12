@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ぷにっとマージ</title>
-<meta name="claude:search" content="ぷにっとマージは、同じキャラクターをドラッグで重ねて進化させるカジュアルなマージ系ディフェンスゲームです。丸くて可愛いキャラクターが盤面から星を飛ばし、道を歩いてくる敵から家を守ります。合体や撃破のたびに効果音・振動・衝撃波・コンボ・紙吹雪などの気持ちいい演出が入ります。ステージが進むほど敵は硬く速くなり、5ステージごとにボスが出る、タワーディフェンス風のパズルゲームです。">
+<meta name="claude:search" content="ぷにっとマージは、同じキャラクターをドラッグで重ねて進化させるカジュアルなマージ系ディフェンスゲームです。丸くて可愛いキャラクターが盤面から星を飛ばし、道を歩いてくる敵から家を守ります。合体や撃破のたびに効果音・振動・衝撃波・コンボ・紙吹雪などの気持ちいい演出が入ります。敵を倒すと経験値がたまり、レベルアップのたびに3枚のスキルカードから1つを選んで強くなるローグライト要素もあります。ステージが進むほど敵は硬く速くなり、5ステージごとにボスが出る、タワーディフェンス風のパズルゲームです。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800;900&display=swap" rel="stylesheet">
@@ -65,7 +65,38 @@ h1{margin:0;font-size:clamp(32px,9vw,46px);line-height:1.05;font-weight:900;colo
 @keyframes bump{40%{transform:scale(1.22)}}
 #hearts.hurt{animation:hurt .45s}
 @keyframes hurt{15%{transform:translateX(-6px) rotate(-3deg)}35%{transform:translateX(6px) rotate(3deg)}55%{transform:translateX(-4px)}75%{transform:translateX(3px)}}
-@media (prefers-reduced-motion:reduce){.hand,#summon.shake,.pill.bump,#hearts.hurt{animation:none}}
+/* 経験値バー */
+.xp{display:flex;align-items:center;gap:8px;width:100%}
+.lv{position:relative;flex:none;width:42px;height:42px;display:grid;place-items:center;font-weight:900;font-size:17px;color:#3a2230}
+.lv svg{position:absolute;inset:0;width:100%;height:100%}
+.lv b{position:relative;margin-top:2px}
+.lv.bump{animation:bump .4s ease-out}
+.xpbar{flex:1;height:14px;border-radius:999px;background:var(--pill);box-shadow:inset 0 2px 0 rgba(58,34,48,.12);overflow:hidden}
+.xpbar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(#8fe0ff,#3fa9f5);transition:width .25s ease-out}
+.xpskills{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px 4px;flex:0 1 auto;max-width:62%}
+#hearts.many svg{width:15px;height:15px}
+.xpskills span{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;position:relative}
+.xpskills svg{width:17px;height:17px;fill:#fff}
+.xpskills em{position:absolute;right:-4px;bottom:-4px;font:900 10px/1 "M PLUS Rounded 1c",sans-serif;font-style:normal;background:#fff;color:#3a2230;border-radius:999px;padding:2px 4px}
+/* スキル3択 */
+#pick{inset:0;background:rgba(42,20,44,.72);gap:14px;padding:12px}
+.lvup{font-size:clamp(30px,8vw,40px);font-weight:900;color:#ffd23f;line-height:1.05;text-shadow:0 3px 0 #b8860b,0 6px 0 rgba(0,0,0,.25)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;max-width:460px}
+.card{pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px 12px;border:0;border-radius:18px;background:#fff;color:#3a2230;font-family:inherit;cursor:pointer;box-shadow:0 6px 0 var(--c);transition:transform .12s,box-shadow .12s;animation:deal .4s backwards cubic-bezier(.3,1.5,.6,1)}
+.card:nth-child(2){animation-delay:.08s}.card:nth-child(3){animation-delay:.16s}
+@keyframes deal{from{transform:translateY(40px) scale(.6);opacity:0}}
+.card:hover{transform:translateY(-4px) rotate(-1deg);box-shadow:0 10px 0 var(--c)}
+.card:active{transform:translateY(4px);box-shadow:0 2px 0 var(--c)}
+.card:focus-visible{outline:4px solid #ffd23f;outline-offset:3px}
+.card .ic{width:58px;height:58px;border-radius:50%;background:var(--c);display:grid;place-items:center}
+.card .ic svg{width:34px;height:34px;fill:#fff}
+.card b{font-size:15px;line-height:1.2}
+.card small{font-size:13px;line-height:1.3;font-weight:800;color:var(--c);min-height:2.6em;display:flex;align-items:center;text-align:center}
+.pips{display:flex;gap:3px}
+.pips i{width:8px;height:8px;border-radius:50%;background:#eadde3}
+.pips i.on{background:var(--c)}
+.pips i.nx{background:#ffd23f;box-shadow:0 0 0 2px #fff,0 0 0 3px #ffd23f}
+@media (prefers-reduced-motion:reduce){.hand,#summon.shake,.pill.bump,#hearts.hurt,.lv.bump,.card{animation:none}}
 </style>
 </head>
 <body>
@@ -82,6 +113,13 @@ h1{margin:0;font-size:clamp(32px,9vw,46px);line-height:1.05;font-weight:900;colo
     </div>
   </div>
 
+  <!-- プレイヤーレベルと経験値。右側は取ったスキル -->
+  <div class="xp" id="xp" aria-label="レベル">
+    <div class="lv" id="lvBadge"><svg viewBox="0 0 24 24"><path d="M12 1.5l3.1 6.4 7 .9-5.1 4.9 1.3 7L12 17.3l-6.3 3.4 1.3-7L1.9 8.8l7-.9z" fill="#ffd23f" stroke="#d99a00" stroke-width="1.4" stroke-linejoin="round"/></svg><b id="lv">1</b></div>
+    <div class="xpbar"><i id="xpfill"></i></div>
+    <div class="xpskills" id="myskills"></div>
+  </div>
+
   <div class="box">
     <canvas id="cv" width="360" height="432"></canvas>
     <div id="ov">
@@ -93,7 +131,13 @@ h1{margin:0;font-size:clamp(32px,9vw,46px);line-height:1.05;font-weight:900;colo
       <div class="ovs" id="over" hidden>
         <div class="tag huge"><svg viewBox="0 0 24 24"><path d="M5 3v18" stroke="#3a2230" stroke-width="2.6" stroke-linecap="round"/><path d="M6.5 4H18l-2.6 4 2.6 4H6.5z" fill="#ff6f91"/></svg><b id="ostage"></b></div>
         <div class="tag"><svg viewBox="0 0 24 24"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 11H5z" fill="#ffd23f" stroke="#d99a00" stroke-width="1.6" stroke-linejoin="round"/></svg><b id="obest"></b></div>
+        <div class="tag"><svg viewBox="0 0 24 24"><path d="M12 1.5l3.1 6.4 7 .9-5.1 4.9 1.3 7L12 17.3l-6.3 3.4 1.3-7L1.9 8.8l7-.9z" fill="#ffd23f" stroke="#d99a00" stroke-width="1.4" stroke-linejoin="round"/></svg><b id="olv"></b></div>
         <button class="big" id="retry" aria-label="もう一度"><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 7.7 10.1 1.3 1.3 0 0 0-2.5-.7A5.4 5.4 0 1 1 12 6.6c1.5 0 2.8.6 3.8 1.6L13.6 10.4H20V4l-2.3 2.3A8 8 0 0 0 12 4z"/></svg></button>
+      </div>
+      <!-- レベルアップ時のスキル3択 -->
+      <div class="ovs" id="pick" hidden>
+        <div class="lvup">LEVEL UP!</div>
+        <div class="cards" id="cards"></div>
       </div>
     </div>
   </div>
@@ -145,7 +189,44 @@ const hpOf = s => Math.round(10 * 1.27 ** (s - 1));
 const countOf = s => Math.min(5 + s, 22);
 const isBoss = s => s % 5 === 0;
 const tierOf = s => Math.floor((s - 1) / 5);
-const fresh = (best = 1, top = 1) => ({stage: 1, coins: 30, hearts: 5, grid: Array(N).fill(0), summons: 0, merges: 0, best, top});
+const fresh = (best = 1, top = 1) => ({stage: 1, coins: 30, hearts: 5, maxH: 5, grid: Array(N).fill(0), summons: 0, merges: 0, best, top, lv: 1, xp: 0, sk: {}});
+
+/* ---------- スキル（レベルアップで3択） ---------- */
+// max=取れる回数。d(次のランク)=カードの説明
+const ICON = {
+  atk: '<path d="M19.5 2.5h2v2L11 15l-2-2zM7 13.5l3.5 3.5-1.6 1.6-1.4-1.4L5 19.7 4.3 19l2.5-2.5-1.4-1.4z"/><path d="M8 12l4 4" stroke="#fff" stroke-width="2"/>',
+  spd: '<path d="M13.5 1.5L4 14h6.5l-1.5 8.5L19 9.5h-6.5z"/>',
+  crit: '<path d="M12 1.5l3.1 6.4 7 .9-5.1 4.9 1.3 7L12 17.3l-6.3 3.4 1.3-7L1.9 8.8l7-.9z"/>',
+  critd: '<path d="M12 5l2.2 4.5 5 .7-3.6 3.5.9 5L12 16.3l-4.5 2.4.9-5-3.6-3.5 5-.7z"/><path d="M12 0v3M21 4l-2 2M3 4l2 2M24 13h-3M3 13H0" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+  dbl: '<path d="M3 5l8 7-8 7zM12 5l8 7-8 7z"/>',
+  splash: '<path d="M12 1l2.2 5.4 5.6-2-2 5.6L23 12l-5.2 2 2 5.6-5.6-2L12 23l-2.2-5.4-5.6 2 2-5.6L1 12l5.2-2-2-5.6 5.6 2z"/>',
+  slow: '<path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none"/>',
+  boss: '<path d="M2 7l5 4.5L12 4l5 7.5L22 7l-2.2 12H4.2z"/>',
+  coin: '<circle cx="12" cy="12" r="9.5"/><path d="M12 6.5v11M9 9.5c0-1.5 6-1.5 6 0s-6 1.5-6 3.2 6 1.5 6 3" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>',
+  cost: '<path d="M2.5 12.5V3.5h9l10 10-9 9z"/><circle cx="7.5" cy="8.5" r="2" fill="#fff"/>',
+  luck: '<circle cx="8" cy="8" r="4.5"/><circle cx="16" cy="8" r="4.5"/><circle cx="8" cy="16" r="4.5"/><circle cx="16" cy="16" r="4.5"/>',
+  heart: '<path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>',
+  bonus: '<circle cx="12" cy="12" r="9.5"/><path d="M12 7v10M7 12h10" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>'
+};
+const SKILLS = [
+  {id: 'atk',    name: 'パワー',         c: '#ff5d6c', max: 5, d: r => 'ダメージ +' + r * 20 + '%'},
+  {id: 'spd',    name: 'スピード',       c: '#f5a300', max: 5, d: r => '攻撃の間隔 -' + Math.round((1 - .88 ** r) * 100) + '%'},
+  {id: 'crit',   name: 'かいしん率',     c: '#e8b400', max: 4, d: r => '会心 ' + Math.round(critRate(r) * 100) + '%'},
+  {id: 'critd',  name: 'かいしん威力',   c: '#ff8a3d', max: 4, d: r => '会心ダメージ ×' + (2 + r * .5)},
+  {id: 'dbl',    name: 'ダブルショット', c: '#3fa9f5', max: 4, d: r => r * 15 + '%で2発うつ'},
+  {id: 'splash', name: 'ばくはつ',       c: '#e0563d', max: 3, d: r => 'まわりにも ' + r * 30 + '%'},
+  {id: 'slow',   name: 'スロウ',         c: '#5bb8d8', max: 4, d: r => '敵の速さ -' + r * 8 + '%'},
+  {id: 'boss',   name: 'ボスキラー',     c: '#7a4fc9', max: 3, d: r => 'ボスへ +' + r * 50 + '%'},
+  {id: 'coin',   name: 'コインふやし',   c: '#d99a00', max: 4, d: r => 'もらうコイン +' + r * 25 + '%'},
+  {id: 'cost',   name: 'おトク召喚',     c: '#2fb380', max: 4, d: r => 'よぶ値段 -' + r * 10 + '%'},
+  {id: 'luck',   name: 'ラッキー召喚',   c: '#4caf50', max: 3, d: r => '高レベルが出やすい +' + r * 15 + '%'},
+  {id: 'heart',  name: 'ハート',         c: '#ff5d8f', max: 3, d: () => '最大+1・全回復'}
+];
+const BONUS = {id: 'bonus', name: 'ボーナス', c: '#d99a00', max: 99, d: () => 'コイン +' + (50 + S.stage * 10)};
+const rk = id => (S.sk && S.sk[id]) || 0;
+const critRate = r => .12 + .08 * r;
+const needXp = lv => 4 + lv * 4;
+let choosing = false, offer = [];
 
 let S = fresh();
 let phase = 'title', T = 0, phaseT = 0, scale = 1, lastKey = '';
@@ -220,14 +301,16 @@ const sfx = {
   clear() { [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, i === 4 ? .5 : .16, {type: 'triangle', delay: i * .09, vol: .14})); buzz([20, 40, 20, 40, 90]); },
   over() { [392, 330, 262, 196].forEach((f, i) => tone(f, .3, {type: 'triangle', delay: i * .18, vol: .13})); buzz(300); },
   nope() { tone(190, .14, {type: 'square', slide: .8, vol: .05}); buzz([25, 30, 25]); },
-  ui() { tone(720, .05, {vol: .07}); }
+  ui() { tone(720, .05, {vol: .07}); },
+  levelUp() { [659, 784, 988, 1319].forEach((f, i) => tone(f, .18, {type: 'triangle', delay: i * .07, vol: .13})); tone(2637, .4, {delay: .3, vol: .04}); buzz([25, 40, 25, 40, 70]); },
+  pickSkill() { tone(880, .1, {type: 'triangle', slide: 1.5, vol: .14}); tone(1319, .2, {delay: .08, vol: .08}); buzz([15, 30, 40]); }
 };
 function bump(id, cls) { const el = $(id); el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
 function addShake(a) { if (!calm) shake = Math.max(shake, a); }
 
-const costOf = () => 10 + S.summons * 3;
+const costOf = () => Math.round((10 + S.summons * 3) * (1 - .1 * rk('cost')));
 const empties = () => S.grid.map((l, i) => l ? -1 : i).filter(i => i >= 0);
-const canSummon = () => (phase === 'intro' || phase === 'play' || phase === 'clear') && S.coins >= costOf() && empties().length > 0;
+const canSummon = () => !choosing && (phase === 'intro' || phase === 'play' || phase === 'clear') && S.coins >= costOf() && empties().length > 0;
 
 function cellXY(i) { return [GX + (i % COLS) * (CELL + GAP) + CELL / 2, GY + ((i / COLS) | 0) * (CELL + GAP) + CELL / 2]; }
 function cellAt(x, y) {
@@ -475,7 +558,7 @@ function mergeHint() {
   hand(x + 6, y + 8, .9, fade);
 }
 function drawShots() {
-  for (const s of shots) star(s.x, s.y, 6.5, LV[s.l].c, '#fff', T * 10);
+  for (const s of shots) if (!(s.wait > 0)) star(s.x, s.y, s.crit ? 8.5 : 6.5, s.crit ? '#ffd23f' : LV[s.l].c, '#fff', T * 10);
 }
 function drawParts() {
   for (const p of parts) {
@@ -567,7 +650,7 @@ function beginStage() {
 }
 function spawn(boss) {
   const s = S.stage, hp = hpOf(s) * (boss ? 9 : 1);
-  enemies.push({x: W + 10, hp, max: hp, spd: (boss ? 17 : 27) * Math.min(2.2, 1 + .045 * (s - 1)), tier: tierOf(s), boss, t: Math.random() * 6, flash: 0, knock: 0});
+  enemies.push({x: W + 10, hp, max: hp, spd: (boss ? 17 : 27) * Math.min(2.2, 1 + .045 * (s - 1)) * (1 - .08 * rk('slow')), tier: tierOf(s), boss, t: Math.random() * 6, flash: 0, knock: 0});
   if (boss) { bossWarn = 1.4; addShake(6); sfx.boss(); }
 }
 function confetti(n) {
@@ -581,8 +664,14 @@ function burst(x, y, c, n, stars) {
   }
 }
 function float(k, x, y, t) { parts.push({k, x, y, vx: 0, vy: -45, g: 0, life: .9, max: .9, t}); }
-function hit(e, d, crit) {
+function hit(e, d, crit, splashed) {
   if (e.dead) return;
+  // ばくはつ：近くの敵にもダメージ
+  if (!splashed && rk('splash')) {
+    const sd = Math.max(1, Math.round(d * .3 * rk('splash')));
+    for (const o of enemies) if (o !== e && !o.dead && Math.abs(o.x - e.x) < 46) hit(o, sd, false, true);
+    rings.push({x: e.x, y: GROUND - enemyR(e), r: 46, life: .3, max: .3, c: '#ff9a5a'});
+  }
   e.hp -= d; e.flash = 1; e.knock = crit ? 1.6 : 1;
   const ey = GROUND - enemyR(e);
   // 大きいダメージほど数字が大きい。会心は黄色で特大
@@ -591,8 +680,9 @@ function hit(e, d, crit) {
   if (e.hp <= 0) {
     e.dead = true;
     combo.n = T - combo.t < 1 ? combo.n + 1 : 1; combo.t = T;
-    const c = (e.boss ? 15 + S.stage * 2 : 3 + Math.floor(S.stage / 2)) + Math.floor(combo.n / 3);
+    const c = Math.round(((e.boss ? 15 + S.stage * 2 : 3 + Math.floor(S.stage / 2)) + Math.floor(combo.n / 3)) * (1 + .25 * rk('coin')));
     S.coins += c;
+    gainXp(e.boss ? 10 : 1);
     float('coin', e.x, ey - 10, '+' + c);
     burst(e.x, ey, EN[e.tier % EN.length].c, e.boss ? 28 : 12, false);
     burst(e.x, ey, '#fff', e.boss ? 12 : 5, true);
@@ -608,10 +698,49 @@ function gameOver() {
   S.best = Math.max(S.best, reached);
   sfx.over(); addShake(10);
   try { localStorage.setItem('punimerge', JSON.stringify(fresh(S.best, S.top))); } catch (e) {}
-  $('ostage').textContent = reached; $('obest').textContent = S.best;
+  $('ostage').textContent = reached; $('obest').textContent = S.best; $('olv').textContent = S.lv;
+  choosing = false; pending = 0; $('pick').hidden = true;
   $('over').hidden = false; $('title').hidden = true;
   $('retry').focus();
 }
+/* ---------- レベルアップとスキル3択 ---------- */
+let pending = 0, pickDelay = 0;
+function gainXp(n) {
+  S.xp += n;
+  while (S.xp >= needXp(S.lv)) {
+    S.xp -= needXp(S.lv); S.lv++; pending++;
+    pickDelay = .35;
+    burst(W / 2, 20, '#8fe0ff', 14, true); bump('lvBadge', 'bump');
+  }
+}
+function openPick() {
+  const can = SKILLS.filter(s => rk(s.id) < s.max);
+  for (let i = can.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [can[i], can[j]] = [can[j], can[i]]; }
+  offer = can.slice(0, 3);
+  while (offer.length < 3) offer.push(BONUS);
+  $('cards').innerHTML = offer.map((s, i) => {
+    const r = s.id === 'bonus' ? 0 : rk(s.id), pips = s.id === 'bonus' ? '' :
+      '<span class="pips">' + Array.from({length: s.max}, (_, k) => `<i class="${k < r ? 'on' : k === r ? 'nx' : ''}"></i>`).join('') + '</span>';
+    return `<button class="card" data-i="${i}" style="--c:${s.c}"><span class="ic"><svg viewBox="0 0 24 24">${ICON[s.id]}</svg></span><b>${s.name}</b><small>${s.d(r + 1)}</small>${pips}</button>`;
+  }).join('');
+  choosing = true; drag = null;
+  $('pick').hidden = false;
+  sfx.levelUp();
+  setTimeout(() => { const b = $('cards').querySelector('.card'); if (b) b.focus({preventScroll: true}); }, 50);
+}
+function choose(i) {
+  const s = offer[i]; if (!s || !choosing) return;
+  if (s.id === 'bonus') S.coins += 50 + S.stage * 10;
+  else S.sk[s.id] = rk(s.id) + 1;
+  if (s.id === 'heart') { S.maxH++; S.hearts = S.maxH; }
+  pending--; choosing = false; $('pick').hidden = true;
+  sfx.pickSkill(); flashA = .3; flashC = '#fff'; confetti(18);
+  lastKey = ''; hud(); fit(); save();
+  if (pending > 0) pickDelay = .25;
+}
+$('cards').addEventListener('click', e => { const b = e.target.closest('.card'); if (b) { audio(); choose(+b.dataset.i); } });
+addEventListener('keydown', e => { if (choosing && /^[123]$/.test(e.key)) choose(+e.key - 1); });
+
 function update(dt) {
   T += dt; phaseT += dt;
   for (let i = 0; i < N; i++) {
@@ -652,8 +781,13 @@ function update(dt) {
         if (!l || (drag && drag.from === i)) continue;
         cds[i] -= dt;
         if (cds[i] <= 0) {
-          cds[i] = .9; const [x, y] = cellXY(i), crit = Math.random() < .12;
-          shots.push({x, y: y - 14, e: tgt, d: dmgOf(l) * (crit ? 2 : 1), l, crit});
+          cds[i] = .9 * .88 ** rk('spd');
+          const [x, y] = cellXY(i), base = dmgOf(l) * (1 + .2 * rk('atk')) * (tgt.boss ? 1 + .5 * rk('boss') : 1);
+          const n = Math.random() < .15 * rk('dbl') ? 2 : 1;
+          for (let k = 0; k < n; k++) {
+            const crit = Math.random() < critRate(rk('crit'));
+            shots.push({x, y: y - 14, e: tgt, d: Math.round(base * (crit ? 2 + .5 * rk('critd') : 1)), l, crit, wait: k * .12});
+          }
           hops[i] = 1; sfx.shoot();
         }
       }
@@ -668,6 +802,7 @@ function update(dt) {
     }
   }
   for (const s of shots) {
+    if (s.wait > 0) { s.wait -= dt; continue; }
     if (s.e.dead) { const alive = enemies.filter(e => !e.dead); if (!alive.length) { s.gone = true; continue; } s.e = alive.reduce((a, b) => a.x < b.x ? a : b); }
     const tx = s.e.x, ty = GROUND - enemyR(s.e), dx = tx - s.x, dy = ty - s.y, d = Math.hypot(dx, dy);
     if (d < 12) { hit(s.e, s.d, s.crit); s.gone = true; continue; }
@@ -682,8 +817,8 @@ function update(dt) {
       if (p.age < 0) continue;
       if (p.age < .25) { p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= .9; p.vy *= .9; }
       else {
-        const tx = W - 30, ty = -14, dx = tx - p.x, dy = ty - p.y, d = Math.hypot(dx, dy), sp = 300 + p.age * 900;
-        if (d < 14) { p.life = 0; sfx.coin(); bump('coinPill', 'bump'); continue; }
+        const tx = W - 30, ty = -14, dx = tx - p.x, dy = ty - p.y, d = Math.hypot(dx, dy), sp = Math.min(1400, 300 + p.age * 900);
+        if (d < 14 + sp * dt || p.age > 3) { p.life = 0; sfx.coin(); bump('coinPill', 'bump'); continue; }
         p.x += dx / d * sp * dt; p.y += dy / d * sp * dt;
       }
       continue;
@@ -708,10 +843,14 @@ function draw() {
   drawOverlayFx();
 }
 function hud() {
-  const key = [S.hearts, S.stage, S.coins, costOf(), phase, S.grid.join(''), S.summons].join('|');
+  const key = [S.hearts, S.maxH, S.stage, S.coins, costOf(), phase, S.grid.join(''), S.summons, S.lv, S.xp, JSON.stringify(S.sk)].join('|');
   if (key === lastKey) return; lastKey = key;
+  $('lv').textContent = S.lv;
+  $('xpfill').style.width = Math.min(100, S.xp / needXp(S.lv) * 100) + '%';
+  $('myskills').innerHTML = SKILLS.filter(s => rk(s.id)).map(s => `<span style="background:${s.c}" title="${s.name}"><svg viewBox="0 0 24 24">${ICON[s.id]}</svg><em>${rk(s.id)}</em></span>`).join('');
   const heart = '<path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>';
-  $('hearts').innerHTML = [0, 1, 2, 3, 4].map(i => `<svg viewBox="0 0 24 24" class="${i < S.hearts ? '' : 'off'}">${heart}</svg>`).join('');
+  $('hearts').classList.toggle('many', S.maxH > 5);
+  $('hearts').innerHTML = Array.from({length: S.maxH}, (_, i) => i).map(i => `<svg viewBox="0 0 24 24" class="${i < S.hearts ? '' : 'off'}">${heart}</svg>`).join('');
   $('stg').textContent = S.stage; $('coins').textContent = S.coins; $('cost').textContent = costOf();
   $('summon').classList.toggle('no', !canSummon());
   $('hand').hidden = !(S.summons === 0 && phase !== 'title' && phase !== 'over');
@@ -721,7 +860,7 @@ function hud() {
 function pt(e) { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; }
 cv.addEventListener('pointerdown', e => {
   audio();
-  if (phase === 'title' || phase === 'over') return;
+  if (phase === 'title' || phase === 'over' || choosing) return;
   const [x, y] = pt(e), i = cellAt(x, y);
   if (i >= 0 && S.grid[i]) { drag = {from: i, l: S.grid[i], x, y}; cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; sfx.pick(); }
 });
@@ -762,7 +901,9 @@ $('summon').addEventListener('click', () => {
   if (!canSummon()) { bump('summon', 'shake'); sfx.nope(); return; }
   const em = empties(), i = em[Math.floor(Math.random() * em.length)];
   S.coins -= costOf(); S.summons++;
-  S.grid[i] = Math.random() < Math.min(.25, .02 * S.stage) ? 2 : 1;
+  const lk = .15 * rk('luck'), rnd = Math.random();
+  S.grid[i] = rnd < lk * .3 ? 3 : rnd < Math.min(.25, .02 * S.stage) + lk ? 2 : 1;
+  S.top = Math.max(S.top || 1, S.grid[i]);
   drops[i] = 1; pops[i] = 0; cds[i] = .5;
   const [cx, cy] = cellXY(i); burst(cx, cy - 40, '#fff', 10, true);
   sfx.summon(); bump('coinPill', 'bump');
@@ -772,6 +913,7 @@ $('play').addEventListener('click', () => { audio(); sfx.ui(); $('title').hidden
 $('retry').addEventListener('click', () => {
   audio(); sfx.ui();
   S = fresh(S.best, S.top); cds = Array(N).fill(0); parts = []; rings = []; showcase = null; combo.n = 0;
+  pending = 0; choosing = false; lastKey = ''; fit();
   $('over').hidden = true; save(); beginStage();
 });
 // 効果音・バイブのオン／オフ（この端末に覚えておく）
@@ -785,7 +927,7 @@ if (!navigator.vibrate) $('vib').hidden = true;
 syncOpt();
 
 function fit() {
-  const avail = innerHeight - $('hud').offsetHeight - $('bar').offsetHeight - 52;
+  const avail = innerHeight - $('hud').offsetHeight - $('xp').offsetHeight - $('bar').offsetHeight - 62;
   const w = Math.max(260, Math.min(document.querySelector('.wrap').clientWidth - 8, avail * W / H));
   cv.style.width = w + 'px'; cv.style.height = w * H / W + 'px';
   const d = devicePixelRatio || 1;
@@ -797,8 +939,13 @@ addEventListener('resize', fit);
 let last = 0;
 function loop(now) {
   const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
-  // ヒットストップ：大きな一撃の瞬間だけ、時間を一瞬止める
-  if (hitstop > 0) hitstop -= dt; else update(dt);
+  // ヒットストップ：大きな一撃の瞬間だけ、時間を一瞬止める。スキル選択中は止める
+  if (choosing) { /* 選ぶまで待つ */ }
+  else if (hitstop > 0) hitstop -= dt;
+  else {
+    update(dt);
+    if (pending > 0 && phase !== 'over' && phase !== 'title') { pickDelay -= dt; if (pickDelay <= 0) openPick(); }
+  }
   draw(); hud();
   requestAnimationFrame(loop);
 }
