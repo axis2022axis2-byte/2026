@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ぷにっとマージ</title>
-<meta name="claude:search" content="ぷにっとマージは、同じキャラクターをドラッグで重ねて進化させるカジュアルなマージ系ディフェンスゲームです。丸くて可愛いキャラクターが盤面から星を飛ばし、道を歩いてくる敵から家を守ります。合体や撃破のたびに効果音・振動・衝撃波・コンボ・紙吹雪などの気持ちいい演出が入ります。敵を倒すと経験値がたまり、レベルアップのたびに3枚のスキルカードから1つを選んで強くなるローグライト要素もあります。ステージが進むほど敵は硬く速くなり、5ステージごとにボスが出る、タワーディフェンス風のパズルゲームです。">
+<meta name="claude:search" content="ぷにっとマージは、同じキャラクターをドラッグで重ねて進化させるカジュアルなマージ系ディフェンスゲームです。丸くて可愛いキャラクターが盤面から星を飛ばし、道を歩いてくる敵から家を守ります。合体や撃破のたびに効果音・振動・衝撃波・コンボ・紙吹雪などの気持ちいい演出が入ります。敵を倒すと経験値がたまり、レベルアップのたびに3枚のスキルカードから1つを選んで強くなるローグライト要素もあります。進めたステージと倒した敵の数に応じて経験値が手に入り、ステータス画面で攻撃力・攻撃スピード・キャラ生成コストをずっと残る形で強化できます。ステージが進むほど敵は硬く速くなり、5ステージごとにボスが出る、タワーディフェンス風のパズルゲームです。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800;900&display=swap" rel="stylesheet">
@@ -26,7 +26,7 @@ canvas{display:block;touch-action:none}
 #ov{position:absolute;inset:0;pointer-events:none;line-height:1.2}
 .ovs{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
 .ovs[hidden]{display:none}
-#title{left:0;right:0;top:0;height:50%}
+#title{left:0;right:0;top:0;height:50%;padding-top:44px}
 #over{inset:0;background:rgba(42,20,44,.62)}
 h1{margin:0;font-size:clamp(32px,9vw,46px);line-height:1.05;font-weight:900;color:#fff;letter-spacing:.02em;text-shadow:0 3px 0 var(--accent-d),3px 0 0 var(--accent-d),-3px 0 0 var(--accent-d),0 -3px 0 var(--accent-d),2px 2px 0 var(--accent-d),-2px 2px 0 var(--accent-d),2px -2px 0 var(--accent-d),-2px -2px 0 var(--accent-d),0 7px 0 rgba(58,34,48,.25)}
 .big{pointer-events:auto;width:84px;height:84px;border-radius:50%;border:0;background:var(--accent);box-shadow:0 6px 0 var(--accent-d);cursor:pointer;display:grid;place-items:center;transition:transform .12s,box-shadow .12s}
@@ -122,6 +122,55 @@ h1{margin:0;font-size:clamp(32px,9vw,46px);line-height:1.05;font-weight:900;colo
 .card.chosen{animation:chosen .35s forwards}
 .card.gone{transition:opacity .2s,transform .2s;opacity:0;transform:translateY(30px) scale(.8)}
 @keyframes chosen{40%{transform:translateY(-18px) scale(1.15)}100%{transform:translateY(-30px) scale(.2);opacity:0}}
+/* ステータス */
+.gem{display:inline-flex;align-items:center;gap:3px;font-weight:900}
+.gem svg{width:20px;height:20px}
+.statbtn{position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:6px;min-height:44px;padding:6px 8px 6px 12px;border:3px solid #fff;border-radius:999px;background:#7a4fc9;color:#fff;font:900 15px/1 "M PLUS Rounded 1c",sans-serif;cursor:pointer;box-shadow:0 4px 0 #563394;transition:transform .12s,box-shadow .12s}
+.statbtn svg{width:22px;height:22px}
+.statbtn .gem{background:#fff;color:#3a2230;border-radius:999px;padding:3px 9px 3px 5px}
+.statbtn:hover{transform:translateY(-2px);box-shadow:0 6px 0 #563394}
+.statbtn:active{transform:translateY(3px);box-shadow:0 1px 0 #563394}
+.statbtn:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+.statbtn[hidden]{display:none}
+.statbtn.glow{animation:glow 1.2s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 4px 0 #563394,0 0 0 6px rgba(255,210,63,.7)}}
+.earn{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;background:#fff;color:#3a2230;border-radius:18px;padding:6px 12px;font-weight:900;font-size:16px;box-shadow:0 3px 0 rgba(58,34,48,.2)}
+.earn:empty{display:none}
+.earn .eq{display:inline-flex;align-items:center;gap:3px;color:#7a6070;font-size:14px}
+.earn .eq svg{width:18px;height:18px}
+.earn .tot{color:#7a4fc9;font-size:20px}
+#stat{inset:0;background:rgba(42,20,44,.6);padding:12px}
+.stbox{pointer-events:auto;position:relative;width:100%;max-width:440px;max-height:100%;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;background:radial-gradient(circle,rgba(255,255,255,.7) 2px,transparent 2.5px) 0 0/16px 16px,#ffe6f0;border:5px solid #fff;border-radius:28px;padding:16px 14px 14px;box-shadow:0 8px 0 #c76a9a,0 16px 30px rgba(42,20,44,.4);animation:deal .45s backwards cubic-bezier(.3,1.5,.6,1)}
+.sthead{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-bottom:12px}
+.lvup.sm{font-size:22px;padding:7px 20px 8px;animation:none}
+.big-gem{background:#fff;border-radius:999px;padding:5px 14px 5px 8px;font-size:20px;color:#3a2230;box-shadow:0 3px 0 #d7b8e8}
+.big-gem svg{width:26px;height:26px}
+.big-gem.bump{animation:bump .3s}
+.strows{display:flex;flex-direction:column;gap:10px}
+.strow{--t:color-mix(in srgb,var(--c) 18%,#fff);--dk:color-mix(in srgb,var(--c) 62%,#3a2230);display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:10px;background:linear-gradient(90deg,var(--t),#fff 70%);border-radius:20px;padding:8px 10px 8px 6px;box-shadow:0 4px 0 color-mix(in srgb,var(--c) 40%,#fff)}
+.strow .mon{width:64px;height:64px}
+.strow .mon svg{width:100%;height:100%;overflow:visible}
+.strow.up .mon{animation:wiggle .4s ease-in-out 2}
+.strow b{display:block;font-size:16px;color:var(--dk);line-height:1.2}
+.strow .val{display:flex;align-items:center;gap:4px;font-size:14px;font-weight:900;color:#3a2230;margin:2px 0 4px}
+.strow .val i{font-style:normal;color:var(--dk)}
+.strow .val svg{width:14px;height:14px;fill:#c9a0b8}
+.strow .bar{display:flex;gap:2px}
+.strow .bar span{flex:1;height:7px;border-radius:4px;background:#f1dfe8;max-width:16px}
+.strow .bar span.on{background:var(--c)}
+.upbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:74px;min-height:52px;padding:5px 10px;border:0;border-radius:16px;background:var(--c);color:#fff;font:900 14px/1.1 "M PLUS Rounded 1c",sans-serif;cursor:pointer;box-shadow:0 4px 0 var(--dk);transition:transform .12s,box-shadow .12s}
+.upbtn .gem{background:#fff;color:#3a2230;border-radius:999px;padding:2px 8px 2px 4px;font-size:14px}
+.upbtn .gem svg{width:16px;height:16px}
+.upbtn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--dk)}
+.upbtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--dk)}
+.upbtn:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+.upbtn.no{filter:grayscale(.9);opacity:.7;cursor:not-allowed}
+.upbtn.max{background:#ffd23f;color:#3a2230;box-shadow:0 4px 0 #d9a400;cursor:default}
+.upbtn.shake{animation:shake .35s}
+.close{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#c2477a;display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 0 #f0c6d8}
+.close svg{width:20px;height:20px}
+.close:focus-visible{outline:3px solid #ffd23f}
+@media (max-width:420px){.strow{grid-template-columns:52px minmax(0,1fr) auto;gap:8px}.strow .mon{width:52px;height:52px}.statbtn span:first-of-type{display:none}}
 @media (max-width:420px){.card .mon{width:62px;height:62px}.card b{font-size:14px}.cards{gap:8px}}
 @media (prefers-reduced-motion:reduce){.hand,#summon.shake,.pill.bump,#hearts.hurt,.lv.bump,.card,.lvup,#pick::before,.pips i.nx,.card:hover .mon{animation:none}}
 </style>
@@ -159,6 +208,8 @@ h1{margin:0;font-size:clamp(32px,9vw,46px);line-height:1.05;font-weight:900;colo
         <div class="tag huge"><svg viewBox="0 0 24 24"><path d="M5 3v18" stroke="#3a2230" stroke-width="2.6" stroke-linecap="round"/><path d="M6.5 4H18l-2.6 4 2.6 4H6.5z" fill="#ff6f91"/></svg><b id="ostage"></b></div>
         <div class="tag"><svg viewBox="0 0 24 24"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 11H5z" fill="#ffd23f" stroke="#d99a00" stroke-width="1.6" stroke-linejoin="round"/></svg><b id="obest"></b></div>
         <div class="tag"><svg viewBox="0 0 24 24"><path d="M12 1.5l3.1 6.4 7 .9-5.1 4.9 1.3 7L12 17.3l-6.3 3.4 1.3-7L1.9 8.8l7-.9z" fill="#ffd23f" stroke="#d99a00" stroke-width="1.4" stroke-linejoin="round"/></svg><b id="olv"></b></div>
+        <!-- 今回もらった経験値（ステージ分＋倒した敵の分） -->
+        <div class="earn" id="oexp"></div>
         <button class="big" id="retry" aria-label="もう一度"><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 7.7 10.1 1.3 1.3 0 0 0-2.5-.7A5.4 5.4 0 1 1 12 6.6c1.5 0 2.8.6 3.8 1.6L13.6 10.4H20V4l-2.3 2.3A8 8 0 0 0 12 4z"/></svg></button>
       </div>
       <!-- レベルアップ時のスキル3択 -->
@@ -166,7 +217,20 @@ h1{margin:0;font-size:clamp(32px,9vw,46px);line-height:1.05;font-weight:900;colo
         <div class="lvup"><svg viewBox="0 0 24 24"><path d="M12 1.5l3.1 6.4 7 .9-5.1 4.9 1.3 7L12 17.3l-6.3 3.4 1.3-7L1.9 8.8l7-.9z"/></svg>LEVEL UP!<svg viewBox="0 0 24 24"><path d="M12 1.5l3.1 6.4 7 .9-5.1 4.9 1.3 7L12 17.3l-6.3 3.4 1.3-7L1.9 8.8l7-.9z"/></svg></div>
         <div class="cards" id="cards"></div>
       </div>
+      <!-- ステータス（ずっと残る強化） -->
+      <div class="ovs" id="stat" hidden>
+        <div class="stbox">
+          <div class="sthead">
+            <div class="lvup sm">ステータス</div>
+            <div class="gem big-gem" id="mgem"><svg viewBox="0 0 24 24"><use href="#gem"/></svg><b id="mexp">0</b></div>
+          </div>
+          <div class="strows" id="strows"></div>
+          <button class="close" id="statClose" aria-label="とじる"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg></button>
+        </div>
+      </div>
     </div>
+    <button class="statbtn" id="statBtn" aria-label="ステータス"><svg viewBox="0 0 24 24"><path d="M4 20V12M10 20V8M16 20V4" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><path d="M14 6.5L16.5 4 19 6.5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>ステータス</span><span class="gem"><svg viewBox="0 0 24 24"><use href="#gem"/></svg><b id="bexp">0</b></span></button>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="gem"><path d="M6.5 3h11l4.5 6-10 12L2 9z" fill="#b57bff" stroke="#7a4fc9" stroke-width="1.6" stroke-linejoin="round"/><path d="M2.5 9h19M9.5 3.3L12 9l2.5-5.7M12 9v11" stroke="#fff" stroke-opacity=".65" stroke-width="1.3" fill="none"/><path d="M7 4.5l-2.6 4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></g></defs></svg>
   </div>
 
   <div class="bar" id="bar">
@@ -335,7 +399,21 @@ const sfx = {
 function bump(id, cls) { const el = $(id); el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
 function addShake(a) { if (!calm) shake = Math.max(shake, a); }
 
-const costOf = () => Math.round((10 + S.summons * 3) * (1 - .1 * rk('cost')));
+/* ---------- ステータス（ゲームオーバーしても残る強化） ---------- */
+// 経験値(EXP)：倒した敵1体=1、ボス=10、ステージクリア=そのステージ番号×5
+const STATS = [
+  {id: 'atk',  name: '攻撃力',         c: '#ff5d6c', icon: 'atk', max: 20, eff: n => '+' + n * 10 + '%'},
+  {id: 'spd',  name: '攻撃スピード',   c: '#f5a300', icon: 'spd', max: 15, eff: n => '+' + Math.round((1 / .95 ** n - 1) * 100) + '%'},
+  {id: 'cost', name: 'キャラ生成コスト', c: '#2fb380', icon: 'cost', max: 10, eff: n => '-' + n * 5 + '%'}
+];
+const priceOf = n => Math.round(20 * 1.45 ** n);
+let M = {exp: 0, atk: 0, spd: 0, cost: 0};
+try { Object.assign(M, JSON.parse(localStorage.getItem('punimerge-meta')) || {}); } catch (e) {}
+function saveM() { try { localStorage.setItem('punimerge-meta', JSON.stringify(M)); } catch (e) {} }
+function earn(n) { M.exp += n; S.runExp = (S.runExp || 0) + n; saveM(); }
+const metaAtk = () => 1 + .1 * M.atk;
+const metaSpd = () => .95 ** M.spd;
+const costOf = () => Math.max(1, Math.round((10 + S.summons * 3) * (1 - .1 * rk('cost')) * (1 - .05 * M.cost)));
 const empties = () => S.grid.map((l, i) => l ? -1 : i).filter(i => i >= 0);
 const canSummon = () => !choosing && (phase === 'intro' || phase === 'play' || phase === 'clear') && S.coins >= costOf() && empties().length > 0;
 
@@ -710,6 +788,7 @@ function hit(e, d, crit, splashed) {
     const c = Math.round(((e.boss ? 15 + S.stage * 2 : 3 + Math.floor(S.stage / 2)) + Math.floor(combo.n / 3)) * (1 + .25 * rk('coin')));
     S.coins += c;
     gainXp(e.boss ? 10 : 1);
+    S.kills = (S.kills || 0) + 1; earn(e.boss ? 10 : 1);
     float('coin', e.x, ey - 10, '+' + c);
     burst(e.x, ey, EN[e.tier % EN.length].c, e.boss ? 28 : 12, false);
     burst(e.x, ey, '#fff', e.boss ? 12 : 5, true);
@@ -726,6 +805,11 @@ function gameOver() {
   sfx.over(); addShake(10);
   try { localStorage.setItem('punimerge', JSON.stringify(fresh(S.best, S.top))); } catch (e) {}
   $('ostage').textContent = reached; $('obest').textContent = S.best; $('olv').textContent = S.lv;
+  // もらった経験値の内わけ：ステージ分＋敵の分
+  const flagI = '<svg viewBox="0 0 24 24"><path d="M5 3v18" stroke="#3a2230" stroke-width="2.6" stroke-linecap="round"/><path d="M6.5 4H18l-2.6 4 2.6 4H6.5z" fill="#ff6f91"/></svg>';
+  const enemyI = '<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" fill="#9aa5bd"/><path d="M8 10l3 1.5M16 10l-3 1.5" stroke="#2b1b2e" stroke-width="1.8" stroke-linecap="round"/><path d="M9 17l1.5-1 1.5 1 1.5-1 1.5 1" stroke="#2b1b2e" stroke-width="1.4" fill="none"/></svg>';
+  $('oexp').innerHTML = `<span class="eq">${flagI}${S.cleared || 0}</span><span class="eq">${enemyI}${S.kills || 0}</span><span class="gem tot"><svg viewBox="0 0 24 24"><use href="#gem"/></svg>+${S.runExp || 0}</span>`;
+  statUI();
   choosing = false; pending = 0; $('pick').hidden = true;
   $('over').hidden = false; $('title').hidden = true;
   $('retry').focus();
@@ -838,8 +922,8 @@ function update(dt) {
         if (!l || (drag && drag.from === i)) continue;
         cds[i] -= dt;
         if (cds[i] <= 0) {
-          cds[i] = .9 * .88 ** rk('spd');
-          const [x, y] = cellXY(i), base = dmgOf(l) * (1 + .2 * rk('atk')) * (tgt.boss ? 1 + .5 * rk('boss') : 1);
+          cds[i] = .9 * .88 ** rk('spd') * metaSpd();
+          const [x, y] = cellXY(i), base = dmgOf(l) * (1 + .2 * rk('atk')) * metaAtk() * (tgt.boss ? 1 + .5 * rk('boss') : 1);
           const n = Math.random() < .15 * rk('dbl') ? 2 : 1;
           for (let k = 0; k < n; k++) {
             const crit = Math.random() < critRate(rk('crit'));
@@ -852,6 +936,7 @@ function update(dt) {
     if (!wave.length && !enemies.length) {
       phase = 'clear'; phaseT = 0;
       const bonus = 10 + S.stage * 3; S.coins += bonus;
+      S.cleared = (S.cleared || 0) + 1; earn(S.stage * 5);
       float('coin', W / 2 + 8, 150, '+' + bonus);
       burst(W / 2, 92, '#ffd23f', 18, true);
       confetti(40); sfx.clear(); bump('coinPill', 'bump');
@@ -966,12 +1051,76 @@ $('summon').addEventListener('click', () => {
   sfx.summon(); bump('coinPill', 'bump');
   save();
 });
-$('play').addEventListener('click', () => { audio(); sfx.ui(); $('title').hidden = true; beginStage(); });
+$('play').addEventListener('click', () => { audio(); sfx.ui(); $('title').hidden = true; beginStage(); statUI(); });
+
+/* ---------- ステータス画面 ---------- */
+// タイトルとゲームオーバーのときだけボタンを出す。強化できるときは光る
+function statUI() {
+  const show = phase === 'title' || phase === 'over';
+  $('statBtn').hidden = !show;
+  $('bexp').textContent = M.exp; $('mexp').textContent = M.exp;
+  $('statBtn').classList.toggle('glow', STATS.some(s => M[s.id] < s.max && M.exp >= priceOf(M[s.id])));
+}
+function statMon(s) {
+  return `<svg viewBox="0 0 64 64">
+    <ellipse cx="30" cy="59" rx="20" ry="4" fill="rgba(58,34,48,.16)"/>
+    <ellipse cx="30" cy="38" rx="24" ry="21" style="fill:color-mix(in srgb,var(--c) 78%,#3a2230)"/>
+    <ellipse cx="28.5" cy="36" rx="23" ry="20" style="fill:color-mix(in srgb,var(--c) 58%,#fff)"/>
+    <ellipse cx="17" cy="25" rx="6" ry="3.5" fill="rgba(255,255,255,.7)" transform="rotate(-30 17 25)"/>
+    <ellipse cx="21" cy="38" rx="2.8" ry="3.8" fill="#3a2230"/><ellipse cx="37" cy="38" rx="2.8" ry="3.8" fill="#3a2230"/>
+    <circle cx="20" cy="36.4" r="1.2" fill="#fff"/><circle cx="36" cy="36.4" r="1.2" fill="#fff"/>
+    <ellipse cx="14" cy="44" rx="4" ry="2.3" fill="rgba(255,100,140,.5)"/><ellipse cx="44" cy="44" rx="4" ry="2.3" fill="rgba(255,100,140,.5)"/>
+    <path d="M27 43q2.5 2.5 5 0q2.5 2.5 5 0" fill="none" stroke="#3a2230" stroke-width="2" stroke-linecap="round"/>
+    <g transform="rotate(12 49 19)"><circle cx="49" cy="19" r="14" style="fill:var(--c)" stroke="#fff" stroke-width="3.5"/>
+    <svg x="39" y="9" width="20" height="20" viewBox="0 0 24 24" fill="#fff">${ICON[s.icon]}</svg></g>
+  </svg>`;
+}
+function renderStat() {
+  const arrow = '<svg viewBox="0 0 24 24"><path d="M4 12h13M12 6l6 6-6 6" stroke="#c9a0b8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  $('strows').innerHTML = STATS.map((s, i) => {
+    const n = M[s.id], full = n >= s.max, p = priceOf(n), ok = !full && M.exp >= p;
+    const bars = Array.from({length: s.max}, (_, k) => `<span class="${k < n ? 'on' : ''}"></span>`).join('');
+    const btn = full ? '<button class="upbtn max" disabled>MAX</button>'
+      : `<button class="upbtn${ok ? '' : ' no'}" data-i="${i}" aria-label="${s.name}をあげる"><span>Lv${n + 1}へ</span><span class="gem"><svg viewBox="0 0 24 24"><use href="#gem"/></svg>${p}</span></button>`;
+    return `<div class="strow" id="st-${s.id}" style="--c:${s.c}"><span class="mon">${statMon(s)}</span>
+      <div><b>${s.name}</b><div class="val">Lv${n} <i>${n ? s.eff(n) : '±0'}</i>${full ? '' : arrow + '<i>' + s.eff(n + 1) + '</i>'}</div><div class="bar">${bars}</div></div>${btn}</div>`;
+  }).join('');
+  $('mexp').textContent = M.exp;
+}
+let statFrom = null;
+function openStat() {
+  audio(); sfx.ui();
+  statFrom = !$('over').hidden ? 'over' : 'title';
+  $(statFrom).hidden = true; $('statBtn').hidden = true;
+  renderStat(); $('stat').hidden = false;
+  setTimeout(() => $('statClose').focus({preventScroll: true}), 30);
+}
+function closeStat() {
+  sfx.ui();
+  $('stat').hidden = true; if (statFrom) $(statFrom).hidden = false;
+  statUI(); lastKey = '';
+}
+$('statBtn').addEventListener('click', openStat);
+$('statClose').addEventListener('click', closeStat);
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('stat').hidden) closeStat(); });
+$('strows').addEventListener('click', e => {
+  const b = e.target.closest('.upbtn'); if (!b || b.disabled) return;
+  const s = STATS[+b.dataset.i], p = priceOf(M[s.id]);
+  if (M.exp < p) { bump(b.id = b.id || 'up-' + s.id, 'shake'); sfx.nope(); return; }
+  M.exp -= p; M[s.id]++; saveM();
+  sfx.pickSkill(); sfx.merge(Math.min(8, 2 + Math.floor(M[s.id] / 3)));
+  renderStat();
+  const row = $('st-' + s.id); row.classList.add('up');
+  const btn = row.querySelector('.upbtn'); if (btn) btn.focus({preventScroll: true});
+  bump('mgem', 'bump');
+  const r = row.getBoundingClientRect(), br = cv.getBoundingClientRect();
+  burst((r.left + 32 - br.left) * W / br.width, (r.top + r.height / 2 - br.top) * H / br.height, s.c, 14, true);
+});
 $('retry').addEventListener('click', () => {
   audio(); sfx.ui();
   S = fresh(S.best, S.top); cds = Array(N).fill(0); parts = []; rings = []; showcase = null; combo.n = 0;
   pending = 0; choosing = false; lastKey = ''; fit();
-  $('over').hidden = true; save(); beginStage();
+  $('over').hidden = true; save(); beginStage(); statUI();
 });
 // 効果音・バイブのオン／オフ（この端末に覚えておく）
 function syncOpt() {
@@ -1011,8 +1160,10 @@ function start(data) {
   if (valid(d)) S = Object.assign(fresh(), d); else if (d && d.best) S = fresh(d.best, d.top || 1);
   S.top = Math.max(S.top || 1, ...S.grid);
   if (S.stage > 1 || S.summons > 0) { $('resume').hidden = false; $('rstage').textContent = S.stage; }
-  window.claude?.hot?.snapshot?.(() => S);
-  fit();
+  if (data && data.M) Object.assign(M, data.M);
+  delete S.M;
+  window.claude?.hot?.snapshot?.(() => Object.assign({}, S, {M}));
+  fit(); statUI();
   requestAnimationFrame(t => { last = t; loop(t); });
 }
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
