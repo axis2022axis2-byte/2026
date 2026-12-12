@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ぷにっとマージ</title>
-<meta name="claude:search" content="ぷにっとマージは、同じキャラクターをドラッグで重ねて進化させるカジュアルなマージ系ディフェンスゲームです。丸くて可愛いキャラクターが盤面から星を飛ばし、道を歩いてくる敵から家を守ります。合体や撃破のたびに効果音・振動・衝撃波・コンボ・紙吹雪などの気持ちいい演出が入ります。敵を倒すと経験値がたまり、レベルアップのたびに3枚のスキルカードから1つを選んで強くなるローグライト要素もあります。進めたステージと倒した敵の数に応じて経験値が手に入り、ステータス画面で攻撃力・攻撃スピード・キャラ生成コストをずっと残る形で強化できます。ステージが進むほど敵は硬く速くなり、5ステージごとにボスが出る、タワーディフェンス風のパズルゲームです。">
+<meta name="claude:search" content="ぷにっとマージは、同じキャラクターをドラッグで重ねて進化させるカジュアルなマージ系ディフェンスゲームです。丸くて可愛いキャラクターが盤面から星を飛ばし、道を歩いてくる敵から家を守ります。合体や撃破のたびに効果音・振動・衝撃波・コンボ・紙吹雪などの気持ちいい演出が入ります。敵を倒すと経験値がたまり、レベルアップのたびに3枚のスキルカードから1つを選んで強くなるローグライト要素もあります。進めたステージと倒した敵の数に応じて経験値が手に入り、TOPページのステータス画面で攻撃力・攻撃スピード・キャラ生成コストをずっと残る形で強化できます。プレイ中もホームボタンで一時停止してTOPに戻り、強化してからつづきを遊べます。ステージが進むほど敵は硬く速くなり、5ステージごとにボスが出る、タワーディフェンス風のパズルゲームです。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800;900&display=swap" rel="stylesheet">
@@ -26,7 +26,29 @@ canvas{display:block;touch-action:none}
 #ov{position:absolute;inset:0;pointer-events:none;line-height:1.2}
 .ovs{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
 .ovs[hidden]{display:none}
-#title{left:0;right:0;top:0;height:50%;padding-top:44px}
+/* TOPページ */
+#title{inset:0;padding:12px;gap:10px;overflow-y:auto;scrollbar-width:none;background:radial-gradient(circle,rgba(255,255,255,.55) 2px,transparent 2.5px) 0 0/18px 18px,linear-gradient(rgba(143,211,255,.88),rgba(255,214,228,.94) 55%,rgba(255,190,212,.96))}
+.mascots{display:flex;align-items:flex-end;gap:2px;height:52px}
+.mascots svg{width:42px;height:42px;animation:bob 1.3s ease-in-out infinite}
+.mascots svg:nth-child(2){width:46px;height:46px;animation-delay:.15s}.mascots svg:nth-child(3){width:52px;height:52px;animation-delay:.3s}.mascots svg:nth-child(4){width:46px;height:46px;animation-delay:.45s}.mascots svg:nth-child(5){animation-delay:.6s}
+@keyframes bob{50%{transform:translateY(-7px)}}
+.toprow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px}
+.tag.sm{font-size:16px;padding:3px 12px;min-height:36px}
+.tag.sm svg{width:20px;height:20px}
+.tg{position:relative;pointer-events:auto;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#3a2230;display:grid;place-items:center;box-shadow:0 3px 0 rgba(58,34,48,.2);cursor:pointer;transition:opacity .2s,transform .12s}
+.tg svg{width:24px;height:24px}
+.tg:active{transform:translateY(3px)}
+.tg:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.tg[hidden]{display:none}
+.big.sec{width:64px;height:64px;background:#fff;box-shadow:0 5px 0 #e0b3c6}
+.big.sec svg{width:32px;height:32px;fill:var(--accent)}
+.big.sec:hover{box-shadow:0 7px 0 #e0b3c6}.big.sec:active{box-shadow:0 1px 0 #e0b3c6}
+.btnrow{display:flex;align-items:center;gap:14px}
+/* プレイ中のホームボタン。強化できる経験値があると紫の印が光る */
+#home{left:0}
+#home .dot{position:absolute;top:-4px;right:-4px;width:20px;height:20px;border-radius:50%;background:#7a4fc9;border:2px solid #fff;display:none;place-items:center}
+#home .dot svg{width:12px;height:12px}
+#home.has .dot{display:grid;animation:twinkle .8s ease-in-out infinite}
 #over{inset:0;background:rgba(42,20,44,.62)}
 h1{margin:0;font-size:clamp(32px,9vw,46px);line-height:1.05;font-weight:900;color:#fff;letter-spacing:.02em;text-shadow:0 3px 0 var(--accent-d),3px 0 0 var(--accent-d),-3px 0 0 var(--accent-d),0 -3px 0 var(--accent-d),2px 2px 0 var(--accent-d),-2px 2px 0 var(--accent-d),2px -2px 0 var(--accent-d),-2px -2px 0 var(--accent-d),0 7px 0 rgba(58,34,48,.25)}
 .big{pointer-events:auto;width:84px;height:84px;border-radius:50%;border:0;background:var(--accent);box-shadow:0 6px 0 var(--accent-d);cursor:pointer;display:grid;place-items:center;transition:transform .12s,box-shadow .12s}
@@ -56,10 +78,10 @@ h1{margin:0;font-size:clamp(32px,9vw,46px);line-height:1.05;font-weight:900;colo
 .tog:active{transform:translateY(3px)}
 .tog:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .tog svg{width:24px;height:24px}
-.tog .x{display:none}
-.tog[aria-pressed=false]{opacity:.5}
-.tog[aria-pressed=false] .x{display:inline}
-#snd{left:0}#vib{right:0}
+.tog .x,.tg .x{display:none}
+.tog[aria-pressed=false],.tg[aria-pressed=false]{opacity:.5}
+.tog[aria-pressed=false] .x,.tg[aria-pressed=false] .x{display:inline}
+#snd{right:0}
 .tog[hidden]{display:none}
 .pill.bump{animation:bump .28s ease-out}
 @keyframes bump{40%{transform:scale(1.22)}}
@@ -125,7 +147,7 @@ h1{margin:0;font-size:clamp(32px,9vw,46px);line-height:1.05;font-weight:900;colo
 /* ステータス */
 .gem{display:inline-flex;align-items:center;gap:3px;font-weight:900}
 .gem svg{width:20px;height:20px}
-.statbtn{position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:6px;min-height:44px;padding:6px 8px 6px 12px;border:3px solid #fff;border-radius:999px;background:#7a4fc9;color:#fff;font:900 15px/1 "M PLUS Rounded 1c",sans-serif;cursor:pointer;box-shadow:0 4px 0 #563394;transition:transform .12s,box-shadow .12s}
+.statbtn{pointer-events:auto;display:flex;align-items:center;gap:8px;min-height:54px;padding:8px 10px 8px 16px;border:3px solid #fff;border-radius:999px;background:#7a4fc9;color:#fff;font:900 18px/1 "M PLUS Rounded 1c",sans-serif;cursor:pointer;box-shadow:0 4px 0 #563394;transition:transform .12s,box-shadow .12s}
 .statbtn svg{width:22px;height:22px}
 .statbtn .gem{background:#fff;color:#3a2230;border-radius:999px;padding:3px 9px 3px 5px}
 .statbtn:hover{transform:translateY(-2px);box-shadow:0 6px 0 #563394}
@@ -170,9 +192,10 @@ h1{margin:0;font-size:clamp(32px,9vw,46px);line-height:1.05;font-weight:900;colo
 .close{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#c2477a;display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 0 #f0c6d8}
 .close svg{width:20px;height:20px}
 .close:focus-visible{outline:3px solid #ffd23f}
-@media (max-width:420px){.strow{grid-template-columns:52px minmax(0,1fr) auto;gap:8px}.strow .mon{width:52px;height:52px}.statbtn span:first-of-type{display:none}}
+@media (max-width:420px){.strow{grid-template-columns:52px minmax(0,1fr) auto;gap:8px}.strow .mon{width:52px;height:52px}}
+.tog[hidden]{display:none}
 @media (max-width:420px){.card .mon{width:62px;height:62px}.card b{font-size:14px}.cards{gap:8px}}
-@media (prefers-reduced-motion:reduce){.hand,#summon.shake,.pill.bump,#hearts.hurt,.lv.bump,.card,.lvup,#pick::before,.pips i.nx,.card:hover .mon{animation:none}}
+@media (prefers-reduced-motion:reduce){.hand,#summon.shake,.pill.bump,#hearts.hurt,.lv.bump,.card,.lvup,#pick::before,.pips i.nx,.card:hover .mon,.mascots svg,#home.has .dot,.statbtn.glow{animation:none}}
 </style>
 </head>
 <body>
@@ -199,10 +222,19 @@ h1{margin:0;font-size:clamp(32px,9vw,46px);line-height:1.05;font-weight:900;colo
   <div class="box">
     <canvas id="cv" width="360" height="432"></canvas>
     <div id="ov">
+      <!-- TOPページ：スタート／つづきから・ステータス・記録・設定 -->
       <div class="ovs" id="title">
         <h1>ぷにっとマージ</h1>
+        <div class="mascots" id="mascots" aria-hidden="true"></div>
         <button class="big" id="play" aria-label="スタート"><svg viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.2-6.5a1 1 0 0 0 0-1.7L9.5 4.6A1 1 0 0 0 8 5.5z"/></svg></button>
         <div class="tag" id="resume" hidden><svg viewBox="0 0 24 24"><path d="M5 3v18" stroke="#3a2230" stroke-width="2.6" stroke-linecap="round"/><path d="M6.5 4H18l-2.6 4 2.6 4H6.5z" fill="#ff6f91"/></svg><b id="rstage"></b></div>
+        <button class="statbtn" id="statBtn" aria-label="ステータス"><svg viewBox="0 0 24 24"><path d="M4 20V12M10 20V8M16 20V4" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><path d="M14 6.5L16.5 4 19 6.5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>ステータス</span><span class="gem"><svg viewBox="0 0 24 24"><use href="#gem"/></svg><b id="bexp">0</b></span></button>
+        <div class="toprow">
+          <span class="tag sm" aria-label="さいこう記録"><svg viewBox="0 0 24 24"><path d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 11H5z" fill="#ffd23f" stroke="#d99a00" stroke-width="1.6" stroke-linejoin="round"/></svg><b id="tbest">1</b></span>
+          <span class="tag sm" aria-label="さいこう進化"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="14" rx="9" ry="8" fill="#ffb3c8"/><ellipse cx="9" cy="14" rx="1.3" ry="1.8" fill="#3a2230"/><ellipse cx="15" cy="14" rx="1.3" ry="1.8" fill="#3a2230"/><path d="M8 6.5L9.5 3l2.5 2.5L14.5 3 16 6.5z" fill="#ffd23f"/></svg><b id="ttop">1</b></span>
+          <button class="tg" data-opt="snd" aria-pressed="true" aria-label="効果音"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M3 3l18 18" stroke="#ff5d8f" stroke-width="2.6"/></svg></button>
+          <button class="tg" data-opt="vib" id="vib" aria-pressed="true" aria-label="バイブ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3.5" width="8" height="17" rx="2" fill="currentColor" fill-opacity=".25"/><path d="M4.5 8.5l-1.5 1.5 1.5 1.5-1.5 1.5 1.5 1.5M19.5 8.5l1.5 1.5-1.5 1.5 1.5 1.5-1.5 1.5"/><path class="x" d="M3 3l18 18" stroke="#ff5d8f" stroke-width="2.6"/></svg></button>
+        </div>
       </div>
       <div class="ovs" id="over" hidden>
         <div class="tag huge"><svg viewBox="0 0 24 24"><path d="M5 3v18" stroke="#3a2230" stroke-width="2.6" stroke-linecap="round"/><path d="M6.5 4H18l-2.6 4 2.6 4H6.5z" fill="#ff6f91"/></svg><b id="ostage"></b></div>
@@ -210,7 +242,10 @@ h1{margin:0;font-size:clamp(32px,9vw,46px);line-height:1.05;font-weight:900;colo
         <div class="tag"><svg viewBox="0 0 24 24"><path d="M12 1.5l3.1 6.4 7 .9-5.1 4.9 1.3 7L12 17.3l-6.3 3.4 1.3-7L1.9 8.8l7-.9z" fill="#ffd23f" stroke="#d99a00" stroke-width="1.4" stroke-linejoin="round"/></svg><b id="olv"></b></div>
         <!-- 今回もらった経験値（ステージ分＋倒した敵の分） -->
         <div class="earn" id="oexp"></div>
-        <button class="big" id="retry" aria-label="もう一度"><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 7.7 10.1 1.3 1.3 0 0 0-2.5-.7A5.4 5.4 0 1 1 12 6.6c1.5 0 2.8.6 3.8 1.6L13.6 10.4H20V4l-2.3 2.3A8 8 0 0 0 12 4z"/></svg></button>
+        <div class="btnrow">
+          <button class="big sec" id="toTop" aria-label="TOPへ"><svg viewBox="0 0 24 24"><path d="M12 3.2L2.5 11.5h2.8V20a1 1 0 0 0 1 1H10v-5.5h4V21h3.7a1 1 0 0 0 1-1v-8.5h2.8z"/></svg></button>
+          <button class="big" id="retry" aria-label="もう一度"><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 7.7 10.1 1.3 1.3 0 0 0-2.5-.7A5.4 5.4 0 1 1 12 6.6c1.5 0 2.8.6 3.8 1.6L13.6 10.4H20V4l-2.3 2.3A8 8 0 0 0 12 4z"/></svg></button>
+        </div>
       </div>
       <!-- レベルアップ時のスキル3択 -->
       <div class="ovs" id="pick" hidden>
@@ -229,16 +264,17 @@ h1{margin:0;font-size:clamp(32px,9vw,46px);line-height:1.05;font-weight:900;colo
         </div>
       </div>
     </div>
-    <button class="statbtn" id="statBtn" aria-label="ステータス"><svg viewBox="0 0 24 24"><path d="M4 20V12M10 20V8M16 20V4" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><path d="M14 6.5L16.5 4 19 6.5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>ステータス</span><span class="gem"><svg viewBox="0 0 24 24"><use href="#gem"/></svg><b id="bexp">0</b></span></button>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="gem"><path d="M6.5 3h11l4.5 6-10 12L2 9z" fill="#b57bff" stroke="#7a4fc9" stroke-width="1.6" stroke-linejoin="round"/><path d="M2.5 9h19M9.5 3.3L12 9l2.5-5.7M12 9v11" stroke="#fff" stroke-opacity=".65" stroke-width="1.3" fill="none"/><path d="M7 4.5l-2.6 4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></g></defs></svg>
   </div>
 
   <div class="bar" id="bar">
-    <button class="tog" id="snd" aria-pressed="true" aria-label="効果音">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M3 3l18 18" stroke="#ff5d8f" stroke-width="2.6"/></svg>
+    <!-- プレイ中にTOPへ（一時停止）。ステータスを上げられるときは紫の印 -->
+    <button class="tog" id="home" aria-label="TOPへ（一時停止）" hidden>
+      <svg viewBox="0 0 24 24"><path d="M12 3.2L2.5 11.5h2.8V20a1 1 0 0 0 1 1H10v-5.5h4V21h3.7a1 1 0 0 0 1-1v-8.5h2.8z" fill="currentColor"/></svg>
+      <span class="dot"><svg viewBox="0 0 24 24"><path d="M12 19V6M6 11l6-6 6 6" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     </button>
-    <button class="tog" id="vib" aria-pressed="true" aria-label="バイブ">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3.5" width="8" height="17" rx="2" fill="currentColor" fill-opacity=".25"/><path d="M4.5 8.5l-1.5 1.5 1.5 1.5-1.5 1.5 1.5 1.5M19.5 8.5l1.5 1.5-1.5 1.5 1.5 1.5-1.5 1.5"/><path class="x" d="M3 3l18 18" stroke="#ff5d8f" stroke-width="2.6"/></svg>
+    <button class="tog" id="snd" data-opt="snd" aria-pressed="true" aria-label="効果音">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M3 3l18 18" stroke="#ff5d8f" stroke-width="2.6"/></svg>
     </button>
     <button id="summon" aria-label="キャラクターをよぶ">
       <svg class="ic" viewBox="0 0 52 52">
@@ -325,6 +361,7 @@ let enemies = [], shots = [], parts = [], wave = [], spawnT = 0, houseHit = 0, d
 let cds = Array(N).fill(0), pops = Array(N).fill(0);
 const clouds = [{x: 40, y: 40, s: 1, v: 6}, {x: 200, y: 70, s: .7, v: 9}, {x: 330, y: 30, s: .85, v: 4}];
 // 気持ちよさの演出用
+let home = false; // プレイ中にTOPへ行って一時停止しているとき true
 let shake = 0, hitstop = 0, flashA = 0, flashC = '#fff', bossWarn = 0, showcase = null, rings = [], combo = {n: 0, t: -9};
 let hops = Array(N).fill(0), drops = Array(N).fill(0);
 
@@ -415,7 +452,7 @@ const metaAtk = () => 1 + .1 * M.atk;
 const metaSpd = () => .95 ** M.spd;
 const costOf = () => Math.max(1, Math.round((10 + S.summons * 3) * (1 - .1 * rk('cost')) * (1 - .05 * M.cost)));
 const empties = () => S.grid.map((l, i) => l ? -1 : i).filter(i => i >= 0);
-const canSummon = () => !choosing && (phase === 'intro' || phase === 'play' || phase === 'clear') && S.coins >= costOf() && empties().length > 0;
+const canSummon = () => !choosing && !home && (phase === 'intro' || phase === 'play' || phase === 'clear') && S.coins >= costOf() && empties().length > 0;
 
 function cellXY(i) { return [GX + (i % COLS) * (CELL + GAP) + CELL / 2, GY + ((i / COLS) | 0) * (CELL + GAP) + CELL / 2]; }
 function cellAt(x, y) {
@@ -985,8 +1022,9 @@ function draw() {
   drawOverlayFx();
 }
 function hud() {
-  const key = [S.hearts, S.maxH, S.stage, S.coins, costOf(), phase, S.grid.join(''), S.summons, S.lv, S.xp, JSON.stringify(S.sk)].join('|');
+  const key = [S.hearts, S.maxH, S.stage, S.coins, costOf(), phase, S.grid.join(''), S.summons, S.lv, S.xp, JSON.stringify(S.sk), home, M.exp].join('|');
   if (key === lastKey) return; lastKey = key;
+  statUI();
   $('lv').textContent = S.lv;
   $('xpfill').style.width = Math.min(100, S.xp / needXp(S.lv) * 100) + '%';
   $('myskills').innerHTML = SKILLS.filter(s => rk(s.id)).map(s => `<span style="background:${s.c}" title="${s.name}"><svg viewBox="0 0 24 24">${ICON[s.id]}</svg><em>${rk(s.id)}</em></span>`).join('');
@@ -995,14 +1033,14 @@ function hud() {
   $('hearts').innerHTML = Array.from({length: S.maxH}, (_, i) => i).map(i => `<svg viewBox="0 0 24 24" class="${i < S.hearts ? '' : 'off'}">${heart}</svg>`).join('');
   $('stg').textContent = S.stage; $('coins').textContent = S.coins; $('cost').textContent = costOf();
   $('summon').classList.toggle('no', !canSummon());
-  $('hand').hidden = !(S.summons === 0 && phase !== 'title' && phase !== 'over');
+  $('hand').hidden = !(S.summons === 0 && phase !== 'title' && phase !== 'over' && !home);
 }
 
 /* ---------- 操作 ---------- */
 function pt(e) { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; }
 cv.addEventListener('pointerdown', e => {
   audio();
-  if (phase === 'title' || phase === 'over' || choosing) return;
+  if (phase === 'title' || phase === 'over' || choosing || home) return;
   const [x, y] = pt(e), i = cellAt(x, y);
   if (i >= 0 && S.grid[i]) { drag = {from: i, l: S.grid[i], x, y}; cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; sfx.pick(); }
 });
@@ -1051,15 +1089,46 @@ $('summon').addEventListener('click', () => {
   sfx.summon(); bump('coinPill', 'bump');
   save();
 });
-$('play').addEventListener('click', () => { audio(); sfx.ui(); $('title').hidden = true; beginStage(); statUI(); });
+/* ---------- TOPページとホームボタン ---------- */
+const inRun = () => phase === 'intro' || phase === 'play' || phase === 'clear';
+function showTop() {
+  $('over').hidden = true; $('title').hidden = false;
+  const cont = home || (phase === 'title' && (S.stage > 1 || S.summons > 0));
+  $('resume').hidden = !cont; $('rstage').textContent = S.stage;
+  $('play').setAttribute('aria-label', cont ? 'つづきから' : 'スタート');
+  statUI();
+  setTimeout(() => $('play').focus({preventScroll: true}), 30);
+}
+function startNew() {
+  S = fresh(S.best, S.top); cds = Array(N).fill(0); parts = []; rings = []; showcase = null; combo.n = 0;
+  pending = 0; choosing = false; home = false; lastKey = ''; fit();
+  save(); beginStage();
+}
+$('play').addEventListener('click', () => {
+  audio(); sfx.ui(); $('title').hidden = true;
+  if (home) home = false;            // 一時停止からつづき
+  else if (phase === 'over') startNew();
+  else beginStage();                 // はじめて／保存からつづき
+  statUI();
+});
+// プレイ中にホームボタン → 一時停止してTOPへ
+$('home').addEventListener('click', () => {
+  if (!inRun() || choosing || home) return;
+  audio(); sfx.ui(); home = true; drag = null; save(); showTop();
+});
+$('toTop').addEventListener('click', () => { audio(); sfx.ui(); showTop(); });
+// TOPのかわいいキャラたち
+$('mascots').innerHTML = [1, 2, 3, 4, 5].map(l => `<svg viewBox="0 0 48 48"><ellipse cx="24" cy="44" rx="14" ry="3" fill="rgba(58,34,48,.16)"/><ellipse cx="24" cy="28" rx="18" ry="16" fill="${LV[l].d}"/><ellipse cx="23" cy="26.5" rx="17" ry="15" fill="${LV[l].c}"/><ellipse cx="15" cy="19" rx="4.5" ry="2.6" fill="rgba(255,255,255,.65)" transform="rotate(-30 15 19)"/><ellipse cx="17" cy="28" rx="2" ry="2.8" fill="#3a2230"/><ellipse cx="29" cy="28" rx="2" ry="2.8" fill="#3a2230"/><ellipse cx="12" cy="33" rx="3" ry="1.7" fill="rgba(255,100,140,.5)"/><ellipse cx="34" cy="33" rx="3" ry="1.7" fill="rgba(255,100,140,.5)"/><path d="M21 32q1.5 1.6 3 0q1.5 1.6 3 0" fill="none" stroke="#3a2230" stroke-width="1.6" stroke-linecap="round"/></svg>`).join('');
 
 /* ---------- ステータス画面 ---------- */
-// タイトルとゲームオーバーのときだけボタンを出す。強化できるときは光る
+// TOPのボタンと、プレイ中のホームボタンの印に「強化できる」を表示
+const canUp = () => STATS.some(s => M[s.id] < s.max && M.exp >= priceOf(M[s.id]));
 function statUI() {
-  const show = phase === 'title' || phase === 'over';
-  $('statBtn').hidden = !show;
   $('bexp').textContent = M.exp; $('mexp').textContent = M.exp;
-  $('statBtn').classList.toggle('glow', STATS.some(s => M[s.id] < s.max && M.exp >= priceOf(M[s.id])));
+  $('statBtn').classList.toggle('glow', canUp());
+  $('home').hidden = !inRun() || home;
+  $('home').classList.toggle('has', canUp());
+  $('tbest').textContent = S.best; $('ttop').textContent = S.top || 1;
 }
 function statMon(s) {
   return `<svg viewBox="0 0 64 64">
@@ -1091,7 +1160,7 @@ let statFrom = null;
 function openStat() {
   audio(); sfx.ui();
   statFrom = !$('over').hidden ? 'over' : 'title';
-  $(statFrom).hidden = true; $('statBtn').hidden = true;
+  $(statFrom).hidden = true;
   renderStat(); $('stat').hidden = false;
   setTimeout(() => $('statClose').focus({preventScroll: true}), 30);
 }
@@ -1118,17 +1187,17 @@ $('strows').addEventListener('click', e => {
 });
 $('retry').addEventListener('click', () => {
   audio(); sfx.ui();
-  S = fresh(S.best, S.top); cds = Array(N).fill(0); parts = []; rings = []; showcase = null; combo.n = 0;
-  pending = 0; choosing = false; lastKey = ''; fit();
-  $('over').hidden = true; save(); beginStage(); statUI();
+  $('over').hidden = true; startNew(); statUI();
 });
 // 効果音・バイブのオン／オフ（この端末に覚えておく）
 function syncOpt() {
-  $('snd').setAttribute('aria-pressed', String(opt.snd)); $('vib').setAttribute('aria-pressed', String(opt.vib));
+  document.querySelectorAll('[data-opt]').forEach(b => b.setAttribute('aria-pressed', String(opt[b.dataset.opt])));
   try { localStorage.setItem('punimerge-opt', JSON.stringify(opt)); } catch (e) {}
 }
-$('snd').addEventListener('click', () => { audio(); opt.snd = !opt.snd; syncOpt(); sfx.ui(); });
-$('vib').addEventListener('click', () => { opt.vib = !opt.vib; syncOpt(); buzz(40); });
+document.querySelectorAll('[data-opt]').forEach(b => b.addEventListener('click', () => {
+  audio(); const k = b.dataset.opt; opt[k] = !opt[k]; syncOpt();
+  if (k === 'snd') sfx.ui(); else buzz(40);
+}));
 if (!navigator.vibrate) $('vib').hidden = true;
 syncOpt();
 
@@ -1146,7 +1215,7 @@ let last = 0;
 function loop(now) {
   const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
   // ヒットストップ：大きな一撃の瞬間だけ、時間を一瞬止める。スキル選択中は止める
-  if (choosing) { /* 選ぶまで待つ */ }
+  if (choosing || home) { /* 選ぶまで／TOPから戻るまで待つ */ }
   else if (hitstop > 0) hitstop -= dt;
   else {
     update(dt);
@@ -1159,11 +1228,10 @@ function start(data) {
   const d = valid(data) ? data : loadLS();
   if (valid(d)) S = Object.assign(fresh(), d); else if (d && d.best) S = fresh(d.best, d.top || 1);
   S.top = Math.max(S.top || 1, ...S.grid);
-  if (S.stage > 1 || S.summons > 0) { $('resume').hidden = false; $('rstage').textContent = S.stage; }
   if (data && data.M) Object.assign(M, data.M);
   delete S.M;
   window.claude?.hot?.snapshot?.(() => Object.assign({}, S, {M}));
-  fit(); statUI();
+  fit(); showTop();
   requestAnimationFrame(t => { last = t; loop(t); });
 }
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
